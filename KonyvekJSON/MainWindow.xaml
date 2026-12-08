@@ -6,66 +6,16 @@
         Width="1250"
         MinHeight="650"
         MinWidth="1000"
-        WindowStartupLocation="CenterScreen"
-        Background="#F3F5F9">
-
-    <Window.Resources>
-        <Style TargetType="TextBox">
-            <Setter Property="Padding" Value="10"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="BorderBrush" Value="#D5DCE8"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-        </Style>
-
-        <Style TargetType="Button">
-            <Setter Property="Padding" Value="16,10"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Margin" Value="3"/>
-        </Style>
-
-        <Style TargetType="DataGrid">
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="RowHeight" Value="42"/>
-            <Setter Property="FontSize" Value="13"/>
-            <Setter Property="CanUserAddRows" Value="False"/>
-            <Setter Property="AutoGenerateColumns" Value="False"/>
-            <Setter Property="SelectionMode" Value="Single"/>
-            <Setter Property="SelectionUnit" Value="FullRow"/>
-            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
-            <Setter Property="HorizontalGridLinesBrush" Value="#E7EAF0"/>
-        </Style>
-
-        <Style TargetType="DataGridColumnHeader">
-            <Setter Property="Background" Value="#E9EDF5"/>
-            <Setter Property="Foreground" Value="#26334A"/>
-            <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="Padding" Value="10"/>
-            <Setter Property="Height" Value="40"/>
-        </Style>
-    </Window.Resources>
-
-    <Grid Margin="24">
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Margin="0,0,0,20">
-            <TextBlock Text="Könyvtárkezelő"
-                       FontSize="30"
-                       FontWeight="Bold"
-                       Foreground="#25334A"/>
-
-            <TextBlock Text="Könyvek nyilvántartása és kezelése"
-                       FontSize="14"
-                       Foreground="#718096"
-                       Margin="0,5,0,0"/>
+            <TextBlock Text="Könyvtárkezelő" FontSize="26" FontWeight="Bold"/>
+            <TextBlock Text="Könyvek nyilvántartása és kezelése" Margin="0,5,0,0"/>
         </StackPanel>
 
         <Grid Grid.Row="1">
@@ -75,63 +25,44 @@
                 <ColumnDefinition Width="1*"/>
             </Grid.ColumnDefinitions>
 
-            <!-- KÖNYVEK LISTÁJA -->
-            <Border Grid.Column="0"
-                    Background="White"
-                    CornerRadius="12"
-                    Padding="18">
-
+            <Border Grid.Column="0" Padding="15">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="15"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
-                    <TextBlock Text="Könyvek"
-                               FontSize="20"
-                               FontWeight="Bold"
-                               Foreground="#25334A"
-                               Margin="0,0,0,15"/>
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
 
-                    <DataGrid x:Name="BooksGrid"
-                              Grid.Row="2"
-                              SelectionChanged="BetoltesAdatlapra">
+                        <TextBlock Text="Könyvek" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
 
+                        <Button Grid.Column="1"
+                                Content="Betöltés"
+                                Click="Feldolgozas_Click"
+                                Padding="15,8"
+                                Margin="10,0,0,0"/>
+                    </Grid>
+
+                    <DataGrid x:Name="BooksGrid" Grid.Row="2">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Cím"
-                                                Binding="{Binding cim}"
-                                                Width="2*"/>
-
-                            <DataGridTextColumn Header="Szerző"
-                                                Binding="{Binding szerzok}"
-                                                Width="1.5*"/>
-
-                            <DataGridTextColumn Header="Kiadó"
-                                                Binding="{Binding kiado.nev}"
-                                                Width="*"/>
-
-                            <DataGridTextColumn Header="Ár"
-                                                Binding="{Binding ar, StringFormat={}{0:N0} Ft}"
-                                                Width="*"/>
+                            <DataGridTextColumn Header="Cím" Binding="{Binding cim}" Width="2*"/>
+                            <DataGridTextColumn Header="Szerző" Binding="{Binding szerzok}" Width="1.5*"/>
+                            <DataGridTextColumn Header="Kiadó" Binding="{Binding kiado.nev}" Width="*"/>
+                            <DataGridTextColumn Header="Ár" Binding="{Binding ar, StringFormat={}{0:N0} Ft}" Width="*"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>
             </Border>
 
-            <Border Grid.Column="2"
-                    Background="White"
-                    CornerRadius="12"
-                    Padding="20">
-
+            <Border Grid.Column="2" Padding="15">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel>
-
-                        <TextBlock Text="Könyv adatai"
-                                   FontSize="20"
-                                   FontWeight="Bold"
-                                   Foreground="#25334A"
-                                   Margin="0,0,0,20"/>
+                        <TextBlock Text="Könyv adatai" FontSize="20" FontWeight="Bold" Margin="0,0,0,20"/>
 
                         <TextBlock Text="Könyv címe"/>
                         <TextBox x:Name="TitleBox" Margin="0,5,0,12"/>
@@ -154,41 +85,32 @@
                         <TextBlock Text="Ár (Ft)"/>
                         <TextBox x:Name="PriceBox" Margin="0,5,0,12"/>
 
-                        <TextBlock Text="Kategóriák"
-                                   Margin="0,0,0,5"/>
+                        <TextBlock Text="Kategóriák" Margin="0,0,0,5"/>
 
                         <ToggleButton x:Name="CategoryButton"
                                       Content="Kategóriák kiválasztása"
                                       Height="40"
                                       HorizontalContentAlignment="Left"
-                                      Padding="10"
-                                      Background="White"
-                                      BorderBrush="#D5DCE8"
-                                      BorderThickness="1"/>
+                                      Padding="10"/>
 
                         <Popup PlacementTarget="{Binding ElementName=CategoryButton}"
                                Placement="Bottom"
                                IsOpen="{Binding IsChecked, ElementName=CategoryButton}"
                                StaysOpen="False"
                                AllowsTransparency="True">
-
                             <Border Background="White"
-                                    BorderBrush="#D5DCE8"
+                                    BorderBrush="Gray"
                                     BorderThickness="1"
-                                    CornerRadius="6"
                                     Padding="12"
                                     Width="280"
                                     MaxHeight="240">
-
                                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                                     <ItemsControl x:Name="CategoryList">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
                                                 <CheckBox Content="{Binding nev}"
                                                           IsChecked="{Binding kivalasztva, Mode=TwoWay}"
-                                                          Margin="4"
-                                                          Checked="KategoriaValtozott"
-                                                          Unchecked="KategoriaValtozott"/>
+                                                          Margin="4"/>
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
                                     </ItemsControl>
@@ -198,43 +120,7 @@
 
                         <CheckBox x:Name="CompletedCheckBox"
                                   Content="Elkészült / elolvasva"
-                                  Margin="0,18,0,20"
-                                  FontSize="14"/>
-
-                        <Separator Margin="0,0,0,15"/>
-
-                        <WrapPanel>
-                            <Button Content="Feldolgozás"
-                                    Background="#7C3AED"
-                                    Foreground="White"
-                                    Click="feldolgozas"/>
-
-                            <Button Content="Új könyv"
-                                    Background="#64748B"
-                                    Foreground="White"
-                                    Click="UjKonyv"/>
-
-                            <Button Content="Mentés"
-                                    Background="#2563EB"
-                                    Foreground="White"
-                                    Click="HozzaAdas"/>
-
-                            <Button Content="Módosítás"
-                                    Background="#0F766E"
-                                    Foreground="White"
-                                    Click="Modositas"/>
-
-                            <Button Content="Törlés"
-                                    Background="#DC2626"
-                                    Foreground="White"
-                                    Click="Torles"/>
-
-                            <Button Content="Mégse"
-                                    Background="#E2E8F0"
-                                    Foreground="#334155"
-                                    Click="Megse"/>
-                        </WrapPanel>
-
+                                  Margin="0,18,0,20"/>
                     </StackPanel>
                 </ScrollViewer>
             </Border>
