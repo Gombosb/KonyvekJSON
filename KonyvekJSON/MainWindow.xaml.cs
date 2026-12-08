@@ -39,6 +39,7 @@ namespace KonyvtarKezelo
                 this.ar = ar;
                 this.elkeszult = elkeszult;
             }
+
             public string szerzokSzoveg
             {
                 get { return string.Join(", ", szerzok); }
@@ -100,6 +101,35 @@ namespace KonyvtarKezelo
         {
             InitializeComponent();
         }
-    }
 
+        private void Feldolgozas_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                string fajlUtvonal = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "C:\\Users\\Gombosb\\source\\repos\\KonyvekJSON\\KonyvekJSON\\konyvek.json");
+
+                string json = File.ReadAllText(fajlUtvonal);
+
+                KonyvekAdatok adatok =
+                    JsonSerializer.Deserialize<KonyvekAdatok>(json);
+
+                if (adatok == null || adatok.konyvtar == null)
+                {
+                    MessageBox.Show("A JSON-fájl nem tartalmaz könyvadatokat.");
+                    return;
+                }
+
+                konyvek = adatok.konyvtar;
+
+                BooksGrid.ItemsSource = null;
+                BooksGrid.ItemsSource = konyvek;
+
+                MessageBox.Show("A könyvek sikeresen betöltődtek!");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Hiba történt a betöltés során: " + ex.Message);
+            }
+        }
+    }
 }
